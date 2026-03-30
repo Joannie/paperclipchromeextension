@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Favorites — Settings</title>
+  <link rel="stylesheet" href="settings.css"/>
+</head>
+<body>
+
+  <nav class="settings-nav">
+    <span class="settings-nav-brand">📎 My Favorites</span>
+    <span class="settings-nav-sub">/ Settings</span>
+  </nav>
+
+  <div class="settings-container">
+
+    <!-- AI Provider -->
+    <div class="settings-card">
+      <div class="settings-card-header">
+        <h2>AI Provider — Auto Tagging</h2>
+        <p>Choose which AI generates tags when you save something.</p>
+      </div>
+      <div class="settings-card-body">
+        <div class="provider-cards">
+          <label class="provider-card" data-provider="claude">
+            <input type="radio" name="provider" value="claude"/>
+            <div class="provider-logo claude-logo">C</div>
+            <div class="provider-name">Claude</div>
+            <div class="provider-sub">Anthropic</div>
+          </label>
+          <label class="provider-card" data-provider="openai">
+            <input type="radio" name="provider" value="openai"/>
+            <div class="provider-logo openai-logo">✦</div>
+            <div class="provider-name">ChatGPT</div>
+            <div class="provider-sub">OpenAI</div>
+          </label>
+          <label class="provider-card" data-provider="gemini">
+            <input type="radio" name="provider" value="gemini"/>
+            <div class="provider-logo gemini-logo">G</div>
+            <div class="provider-name">Gemini</div>
+            <div class="provider-sub">Google</div>
+          </label>
+        </div>
+
+        <!-- Claude -->
+        <div id="pane-claude" class="provider-pane">
+          <p class="hint">Get your key at <strong>console.anthropic.com</strong> → API Keys.</p>
+          <label class="field-label">Anthropic API Key</label>
+          <div class="input-row">
+            <input type="password" id="claude-key" placeholder="sk-ant-…" autocomplete="off"/>
+            <button class="btn-icon toggle-key" data-target="claude-key">👁</button>
+          </div>
+          <button class="btn btn-primary save-key-btn" data-storage="claudeApiKey" data-input="claude-key" data-status="claude-status">Save Key</button>
+          <div id="claude-status" class="field-status"></div>
+        </div>
+
+        <!-- OpenAI -->
+        <div id="pane-openai" class="provider-pane" style="display:none;">
+          <p class="hint">Get your key at <strong>platform.openai.com</strong> → API Keys. Uses <em>gpt-4o-mini</em>.</p>
+          <label class="field-label">OpenAI API Key</label>
+          <div class="input-row">
+            <input type="password" id="openai-key" placeholder="sk-…" autocomplete="off"/>
+            <button class="btn-icon toggle-key" data-target="openai-key">👁</button>
+          </div>
+          <button class="btn btn-primary save-key-btn" data-storage="openaiApiKey" data-input="openai-key" data-status="openai-status">Save Key</button>
+          <div id="openai-status" class="field-status"></div>
+        </div>
+
+        <!-- Gemini -->
+        <div id="pane-gemini" class="provider-pane" style="display:none;">
+          <p class="hint">Get your key at <strong>aistudio.google.com</strong> → Get API Key. Uses <em>gemini-3-flash-preview</em>.</p>
+          <label class="field-label">Gemini API Key</label>
+          <div class="input-row">
+            <input type="password" id="gemini-key" placeholder="AIza…" autocomplete="off"/>
+            <button class="btn-icon toggle-key" data-target="gemini-key">👁</button>
+          </div>
+          <button class="btn btn-primary save-key-btn" data-storage="geminiApiKey" data-input="gemini-key" data-status="gemini-status">Save Key</button>
+          <div id="gemini-status" class="field-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Sheets -->
+    <div class="settings-card">
+      <div class="settings-card-header">
+        <h2>Google Sheets — Sync</h2>
+        <p>Your saved items and tag database are synced here automatically.</p>
+      </div>
+      <div class="settings-card-body">
+
+        <!-- Diagnostic -->
+        <div class="diag-box">
+          <div class="diag-label">Your Extension ID</div>
+          <div class="diag-row">
+            <code id="ext-id">loading…</code>
+            <button id="copy-id" class="btn-copy">Copy</button>
+          </div>
+          <div class="diag-label" style="margin-top:10px;">Client ID in manifest.json</div>
+          <code id="client-id">loading…</code>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">1</div>
+          <div>In <strong>console.cloud.google.com</strong> → APIs &amp; Services → Credentials → edit your OAuth 2.0 Client → set <em>Item ID</em> to the Extension ID above → Save.</div>
+        </div>
+        <div class="step-block">
+          <div class="step-num">2</div>
+          <div>OAuth consent screen → <strong>Test users</strong> → add your Google account email.</div>
+        </div>
+        <div class="step-block">
+          <div class="step-num">3</div>
+          <div>Create a Google Sheet and paste its ID:<br/><code>docs.google.com/spreadsheets/d/<em>SHEET_ID</em>/edit</code></div>
+        </div>
+
+        <label class="field-label">Google Sheet ID</label>
+        <input type="text" id="sheet-id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"/>
+        <button id="save-sheet" class="btn btn-primary">Save Sheet ID</button>
+        <div id="sheet-status" class="field-status"></div>
+
+        <div style="margin-top: 20px;">
+          <button id="connect-google" class="btn-google">
+            <span class="google-icon">G</span> Connect Google Account
+          </button>
+          <div id="auth-status" class="field-status"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Favorites</title>
+  <link rel="stylesheet" href="favorites.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="navbar-icon">📎</span>
+      My Favorites
+    </div>
+    <div class="navbar-actions">
+      <input type="text" id="search" class="search-input" placeholder="Search titles, tags, URLs…"/>
+      <select id="filter" class="type-select">
+        <option value="all">All</option>
+        <option value="page">Pages</option>
+        <option value="post">Posts</option>
+      </select>
+      <button id="sync-all-btn" class="btn btn-outline-light btn-sm">↑ Push to Sheet</button>
+      <button id="pull-sheet-btn" class="btn btn-outline-light btn-sm">↓ Pull from Sheet</button>
+      <button id="clear-all" class="btn btn-outline-danger btn-sm">Clear All</button>
+    </div>
+  </nav>
+
+  <!-- Tag filter bar -->
+  <div id="tag-bar" class="tag-bar" style="display:none;">
+    <span class="tag-bar-label">Tags</span>
+    <div id="tag-filter-pills" class="tag-filter-pills"></div>
+  </div>
+
+  <!-- Sync / status bar -->
+  <div id="sync-status" class="sync-status"></div>
+
+  <!-- Main content -->
+  <div class="main-container">
+    <div id="empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">📎</div>
+      <h5>No favorites yet</h5>
+      <p>Click the extension icon on any page to save it here.</p>
+    </div>
+    <div id="grid" class="card-grid"></div>
+  </div>
+
+  <script src="favorites.js"></script>
+</body>
+</html>

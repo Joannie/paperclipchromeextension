@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Favorites</title>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+  <div class="popup-header">
+    <div class="popup-brand">📎 My Favorites</div>
+    <div class="popup-links">
+      <a href="favorites.html" target="_blank">Collection</a>
+      <a href="settings.html" target="_blank" title="Settings">⚙</a>
+    </div>
+  </div>
+
+  <div class="popup-body">
+    <div class="page-card">
+      <div id="page-title" class="page-title">Loading…</div>
+      <div id="page-url" class="page-url"></div>
+      <button id="save-page-btn" class="btn btn-primary w-100">Save This Page</button>
+    </div>
+
+    <div id="posts-section" style="display:none;">
+      <div class="section-label" id="posts-label">Posts on this page</div>
+      <div id="posts-list"></div>
+    </div>
+
+    <div id="status" class="status-bar"></div>
+
+    <div id="tag-preview" class="tag-preview" style="display:none;">
+      <span class="tag-preview-label">AI Tags</span>
+      <div id="tag-pills" class="tag-pills-row"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

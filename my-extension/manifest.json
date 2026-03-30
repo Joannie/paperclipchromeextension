@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "My Favorites",
+  "version": "2.0",
+  "description": "Save favorite web pages and social posts, auto-tagged by AI and synced to Google Sheets.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs", "identity"],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://www.instagram.com/*",
+    "https://www.threads.com/*",
+    "https://*/*",
+    "http://*/*",
+    "https://sheets.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyaC/CnR4bJvOeGdYwJfcUya/0jpeG9q85pqHPHqlBp0Zqpi0Dx6iZz2ry6aSArkALpzJyNbKWQgp69PmNXE/G0qA8cQykqJmDObLa84DP56KKQiuaSrvqCXTVqK/Aj+2lAex5YYkrxynyIXpV4TRlcV2eBMpZJMilQTRr/yvb0DdCT0LQbxbheRKxc8ev3q2xMq7dkivBTnSoHXx706eF/xOr7a+2HTZyOP/Lgr4W6TVEQHaEK8cjaPt33z391GKx/89pBghQCUGv7XAOoaXoc+lyLPzlVpszNzrlwz5+vA0sYK2VBCo0cM7sqd7MTgJIHD9IOSEu+TQ4Lw8N9V32wIDAQAB",
+  "oauth2": {
+    "client_id": "815039701336-9klji3qak0qo5ciekoll2a5vck6acjkt.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/spreadsheets"]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "settings.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

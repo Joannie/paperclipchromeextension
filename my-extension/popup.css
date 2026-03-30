@@ -1,0 +1,168 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  width: 340px;
+  background: #f8f9fa;
+  color: #212529;
+  font-size: 13px;
+}
+
+/* ── Header ── */
+.popup-header {
+  background: #212529;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.popup-brand { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: .2px; }
+.popup-links { display: flex; align-items: center; gap: 12px; }
+.popup-links a { color: #adb5bd; text-decoration: none; font-size: 12px; font-weight: 500; }
+.popup-links a:hover { color: #fff; }
+
+/* ── Body ── */
+.popup-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Page card ── */
+.page-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: box-shadow .3s ease;
+}
+.page-card:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.13); }
+.page-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-url {
+  font-size: 11px;
+  color: #6c757d;
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all .15s;
+  text-decoration: none;
+}
+.btn-primary { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+.btn-primary:hover { background: #0b5ed7; }
+.btn-outline-primary { background: transparent; color: #0d6efd; border-color: #0d6efd; }
+.btn-outline-primary:hover { background: #0d6efd; color: #fff; }
+.w-100 { width: 100%; margin-top: 4px; }
+
+/* ── Posts section ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6c757d;
+  margin-bottom: 6px;
+}
+
+.post-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.13);
+}
+.post-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #111;
+}
+.post-text {
+  font-size: 12px;
+  color: #495057;
+  line-height: 1.5;
+  max-height: 56px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.btn-save-post {
+  width: 100%;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-save-post:hover { background: #0d6efd; color: #fff; }
+
+/* ── Status bar ── */
+.status-bar {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  min-height: 0;
+}
+.status-bar.success { background: #d1e7dd; color: #0f5132; }
+.status-bar.error   { background: #f8d7da; color: #842029; }
+.status-bar.warn    { background: #fff3cd; color: #664d03; }
+.status-bar.loading { background: #cfe2ff; color: #084298; }
+
+/* ── Tag preview ── */
+.tag-preview {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag-preview-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6c757d;
+  white-space: nowrap;
+}
+.tag-pills-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag-pill {
+  padding: 2px 9px;
+  border: 1px solid #0d6efd;
+  border-radius: 50px;
+  color: #0d6efd;
+  background: #e7f1ff;
+  font-size: 11px;
+  font-weight: 500;
+}

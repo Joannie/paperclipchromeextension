@@ -1,0 +1,358 @@
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f8f9fa;
+  color: #212529;
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+.navbar {
+  background: #212529;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+.navbar-icon { font-size: 18px; }
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 160px;
+  padding: 6px 12px;
+  border: 1px solid #495057;
+  border-radius: 6px;
+  background: #343a40;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s;
+}
+.search-input::placeholder { color: #adb5bd; }
+.search-input:focus { border-color: #86b7fe; background: #2b3035; }
+
+.type-select {
+  padding: 6px 10px;
+  border: 1px solid #495057;
+  border-radius: 6px;
+  background: #343a40;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+.type-select:focus { border-color: #86b7fe; }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; white-space: nowrap; transition: all .15s; text-decoration: none; }
+
+.btn-outline-light { color: #f8f9fa; border-color: #6c757d; background: transparent; }
+.btn-outline-light:hover { background: #f8f9fa; color: #212529; }
+
+.btn-outline-danger { color: #dc3545; border-color: #dc3545; background: transparent; }
+.btn-outline-danger:hover { background: #dc3545; color: #fff; }
+
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+.btn-primary { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+.btn-primary:hover { background: #0b5ed7; border-color: #0a58ca; }
+
+.btn-outline-secondary { color: #6c757d; border-color: #6c757d; background: transparent; }
+.btn-outline-secondary:hover { background: #6c757d; color: #fff; }
+
+/* ── Tag filter bar ── */
+.tag-bar {
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.tag-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tag-filter-pill {
+  padding: 3px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 50px;
+  background: #fff;
+  color: #495057;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tag-filter-pill:hover { border-color: #0d6efd; color: #0d6efd; }
+.tag-filter-pill.active { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+
+/* ── Sync status bar ── */
+.sync-status {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 7px 24px;
+}
+.sync-status.success { background: #d1e7dd; color: #0f5132; }
+.sync-status.error   { background: #f8d7da; color: #842029; }
+.sync-status.warn    { background: #fff3cd; color: #664d03; }
+.sync-status.loading { background: #cfe2ff; color: #084298; }
+
+/* ── Main layout ── */
+.main-container { padding: 28px 24px; }
+
+/* ── Card grid ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+/* ── Favorite card — product-card style ── */
+.fav-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform .35s ease, box-shadow .35s ease;
+  /* scroll-reveal initial state */
+  opacity: 0;
+  transform: translateY(60px);
+}
+.fav-card.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .6s ease, transform .6s ease, box-shadow .35s ease;
+}
+.fav-card.reveal-active:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Square image / favicon header ── */
+.fav-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+.fav-card-img img.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.fav-card.reveal-active:hover .fav-card-img img.cover {
+  transform: scale(1.08);
+}
+
+.fav-card-img .favicon-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.fav-card-img .favicon-wrap img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px;
+  transition: transform .4s ease;
+}
+.fav-card.reveal-active:hover .fav-card-img .favicon-wrap img {
+  transform: scale(1.1);
+}
+.fav-card-img .favicon-emoji {
+  font-size: 52px;
+  line-height: 1;
+  transition: transform .4s ease;
+}
+.fav-card.reveal-active:hover .fav-card-img .favicon-emoji {
+  transform: scale(1.1);
+}
+.fav-card-img .favicon-domain {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+
+/* ── Card body ── */
+.fav-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.fav-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.badge-page { background: #cfe2ff; color: #084298; }
+.badge-post { background: #f8d7da; color: #842029; }
+
+.fav-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.fav-card-text {
+  font-size: 12px;
+  color: #6c757d;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tag pills on card */
+.fav-card-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 2px; }
+
+.tag-pill {
+  padding: 3px 11px;
+  border: 1px solid #0d6efd;
+  border-radius: 50px;
+  color: #0d6efd;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tag-pill:hover { background: #0d6efd; color: #fff; }
+
+/* AI tagging indicator */
+.tagging-indicator {
+  font-size: 11px;
+  color: #0d6efd;
+  font-style: italic;
+  animation: pulse .9s ease-in-out infinite alternate;
+}
+@keyframes pulse { from { opacity: .4; } to { opacity: 1; } }
+
+/* AI tagging failed */
+.tagging-failed {
+  font-size: 11px;
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.fav-card-date {
+  font-size: 11px;
+  color: #adb5bd;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ── Card footer ── */
+.fav-card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+}
+.fav-card-footer .btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.btn-del-sm {
+  flex: 1;
+  padding: 7px 10px;
+  background: transparent;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-del-sm:hover { background: #dc3545; color: #fff; }
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: #adb5bd;
+}
+.empty-state .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: .5; }
+.empty-state h5 { font-size: 18px; color: #6c757d; margin-bottom: 8px; }
+.empty-state p  { font-size: 14px; }
